@@ -1,3 +1,83 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --color-primary: #39E076;
+  --color-primary-dark: #2bb85e;
+  --color-primary-light: #5AEEA0;
+  --color-dark: #000000;
+  --color-card: #1C1D20;
+  --color-card-hover: #252629;
+  --color-surface: #111214;
+  --color-border: #2a2b2e;
+  --color-muted: #8a8b8e;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111214;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2b2e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #39E076;
+}
+
+/* Glass effect utility */
+.glass {
+  background: rgba(28, 29, 32, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+  background: rgba(28, 29, 32, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradients */
+.gradient-primary {
+  background: linear-gradient(135deg, #39E076, #2bb85e);
+}
+
+.gradient-glow {
+  box-shadow: 0 0 30px rgba(57, 224, 118, 0.15);
+}
+
+/* Horizontal scroll no-scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
