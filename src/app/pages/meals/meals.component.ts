@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MealService } from '../../core/services/meal.service';
 import { Meal } from '../../core/models/meal.model';
@@ -140,9 +141,9 @@ import { Meal } from '../../core/models/meal.model';
                 </div>
               </div>
 
-              <button (click)="checkout()"
+              <button (click)="proceedToCheckout()"
                 class="w-full py-3 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2">
-                <i class="fa-solid fa-bag-shopping"></i> Checkout
+                <i class="fa-solid fa-bag-shopping"></i> Proceed to Checkout
               </button>
             }
           </div>
@@ -170,6 +171,7 @@ import { Meal } from '../../core/models/meal.model';
 })
 export class MealsComponent {
   private mealService = inject(MealService);
+  private router = inject(Router);
 
   meals = this.mealService.allMeals;
   cart = this.mealService.cart;
@@ -203,10 +205,8 @@ export class MealsComponent {
     this.discountMessage.set(success ? `Code "${this.discountCode.toUpperCase()}" applied!` : 'Invalid discount code.');
   }
 
-  checkout(): void {
-    this.mealService.checkout();
-    this.showSuccess.set(true);
-    this.discountMessage.set('');
-    this.discountCode = '';
+  proceedToCheckout(): void {
+    if (this.cart().length === 0) return;
+    this.router.navigate(['/checkout']);
   }
 }

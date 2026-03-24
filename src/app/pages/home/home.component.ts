@@ -9,8 +9,9 @@ import { EventService } from '../../core/services/event.service';
   imports: [RouterLink],
   template: `
     <!-- Hero Section -->
-    <section class="relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent"></div>
+    <section class="relative overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url('https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg?cs=srgb&dl=pexels-willpicturethis-1954524.jpg&fm=jpg');">
+      <div class="absolute inset-0 bg-black/80"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-transparent"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative">
         <div class="grid lg:grid-cols-2 gap-8 items-center">
           <div>
