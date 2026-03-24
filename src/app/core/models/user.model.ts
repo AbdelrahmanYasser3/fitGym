@@ -8,6 +8,7 @@ export interface User {
   membershipProgress: number;
   membershipEndDate: string;
   isAdmin: boolean;
+  location?: string;
 }
 
 export interface LoginRequest {

@@ -30,7 +30,7 @@ import { MealService } from '../../../core/services/meal.service';
           <!-- Right side -->
           <div class="flex items-center gap-3">
             <!-- Cart badge -->
-            <a routerLink="/meals" class="relative p-2 text-gray-400 hover:text-primary transition-colors">
+            <a routerLink="/cart" class="relative p-2 text-gray-400 hover:text-primary transition-colors">
               <i class="fa-solid fa-cart-shopping text-lg"></i>
               @if (cartCount() > 0) {
                 <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-black text-xs font-bold flex items-center justify-center">
@@ -40,12 +40,12 @@ import { MealService } from '../../../core/services/meal.service';
             </a>
 
             <!-- User avatar -->
-            <div class="hidden sm:flex items-center gap-2 pl-3 border-l border-border">
+            <button (click)="gotoProfile()" class="hidden sm:flex items-center gap-2 pl-3 border-l border-border hover:opacity-95 transition-colors">
               <div class="w-8 h-8 rounded-full gradient-primary flex items-center justify-center text-black font-bold text-xs">
                 {{ userInitials() }}
               </div>
               <span class="text-sm font-medium text-gray-300">{{ userName() }}</span>
-            </div>
+            </button>
 
             <!-- Logout -->
             <button (click)="logout()" class="p-2 text-gray-500 hover:text-danger transition-colors" title="Logout">
@@ -115,5 +115,9 @@ export class NavbarComponent {
   logout(): void {
     this.auth.logout();
     this.router.navigate(['/login']);
+  }
+
+  gotoProfile(): void {
+    this.router.navigate(['/profile']);
   }
 }

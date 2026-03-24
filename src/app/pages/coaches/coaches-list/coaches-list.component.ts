@@ -34,10 +34,16 @@ import { CoachService } from '../../../core/services/coach.service';
                 <span class="text-xs text-gray-500">
                   <i class="fa-solid fa-briefcase mr-1"></i> {{ coach.experience }}+ years exp.
                 </span>
-                <a [routerLink]="['/coaches', coach.id]"
-                  class="px-4 py-2 rounded-xl bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors flex items-center gap-2">
-                  <i class="fa-solid fa-user"></i> View Profile
-                </a>
+                <div class="flex gap-2">
+                  <a [routerLink]="['/coaches', coach.id]"
+                    class="px-4 py-2 rounded-xl bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-user"></i> View Profile
+                  </a>
+                  <a [routerLink]="['/coach-details', coach.id]"
+                    class="px-4 py-2 rounded-xl bg-primary text-black text-sm font-medium hover:opacity-95 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-credit-card"></i> Subscribe
+                  </a>
+                </div>
               </div>
             </div>
           </div>

@@ -11,7 +11,7 @@ import { AuthService } from '../../../core/services/auth.service';
       <!-- Background -->
       <div class="absolute inset-0 z-0">
         <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&h=1080&fit=crop"
-             alt="Gym background" class="w-full h-full object-cover opacity-20 blur-sm" />
+             alt="Gym background" class="w-full h-full object-cover opacity-100 " />
         <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black"></div>
       </div>
 

@@ -9,4 +9,5 @@ export interface Coach {
   clients: number;
   certifications: string[];
   availability: string;
+  monthlyPrice: number;
 }

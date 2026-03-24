@@ -9,7 +9,7 @@ import { EventService } from '../../core/services/event.service';
   imports: [RouterLink],
   template: `
     <!-- Hero Section -->
-    <section class="relative overflow-hidden">
+    <section class="relative overflow-hidden opacity-50" style="background-image: url('https://fitnessegyptonline.com/uploaded/categories-1619972086.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
       <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative">
         <div class="grid lg:grid-cols-2 gap-8 items-center">
@@ -38,7 +38,7 @@ import { EventService } from '../../core/services/event.service';
               <p class="text-xs text-muted">{{ membershipProgress() }}% of membership period used</p>
             </div>
 
-            <a routerLink="/meals"
+            <a routerLink="/membership-plans"
               class="inline-flex items-center gap-2 px-8 py-4 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]">
               <i class="fa-solid fa-bolt"></i>
               Subscribe to gym access

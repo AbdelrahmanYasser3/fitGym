@@ -1,6 +1,7 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { CoachService } from '../../../core/services/coach.service';
+import { SubscriptionService } from '../../../core/services/subscription.service';
 import { Coach } from '../../../core/models/coach.model';
 
 @Component({
@@ -55,9 +56,23 @@ import { Coach } from '../../../core/models/coach.model';
                 </div>
               </div>
 
-              <button class="px-8 py-3 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2">
-                <i class="fa-solid fa-message"></i> Book a Session
-              </button>
+              <!-- Pricing -->
+              <div class="p-4 rounded-xl bg-surface mb-6">
+                <p class="text-xs text-muted mb-1">Monthly Subscription</p>
+                <div class="flex items-baseline gap-1">
+                  <span class="text-3xl font-bold text-white">\${{ coach()!.monthlyPrice }}</span>
+                  <span class="text-sm text-muted">/ month</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button (click)="subscribeNow()" class="px-8 py-3 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2">
+                  <i class="fa-solid fa-credit-card"></i> Subscribe Now
+                </button>
+                <button class="px-6 py-3 rounded-xl bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-message"></i> Contact
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -78,11 +93,20 @@ import { Coach } from '../../../core/models/coach.model';
 export class CoachProfileComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private coachService = inject(CoachService);
+  private router = inject(Router);
+  private subscriptionService = inject(SubscriptionService);
 
   coach = signal<Coach | undefined>(undefined);
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.coach.set(this.coachService.getCoachById(id));
+  }
+
+  subscribeNow(): void {
+    const c = this.coach();
+    if (!c) return;
+    this.subscriptionService.setCoach(c);
+    this.router.navigate(['/checkout']);
   }
 }

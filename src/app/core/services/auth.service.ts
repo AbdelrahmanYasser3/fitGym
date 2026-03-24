@@ -19,6 +19,7 @@ export class AuthService {
     membershipProgress: 72,
     membershipEndDate: '2026-06-15',
     isAdmin: false,
+    location: 'Cairo, Egypt',
   };
 
   constructor() {
@@ -54,6 +55,14 @@ export class AuthService {
     this.currentUser.set(admin);
     this.isAuthenticated.set(true);
     localStorage.setItem('actfit_user', JSON.stringify(admin));
+  }
+
+  updateUser(updates: Partial<Pick<User, 'fullName' | 'email' | 'phone' | 'location'>>): void {
+    const u = this.currentUser();
+    if (!u) return;
+    const updated = { ...u, ...updates };
+    this.currentUser.set(updated);
+    localStorage.setItem('actfit_user', JSON.stringify(updated));
   }
 
   logout(): void {

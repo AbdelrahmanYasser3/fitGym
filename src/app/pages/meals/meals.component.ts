@@ -1,7 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MealService } from '../../core/services/meal.service';
 import { Meal } from '../../core/models/meal.model';
+import { ToastService } from '../../core/services/toast.service';
 
 @Component({
   selector: 'app-meals',
@@ -140,36 +142,21 @@ import { Meal } from '../../core/models/meal.model';
                 </div>
               </div>
 
-              <button (click)="checkout()"
+              <button (click)="goToCart()"
                 class="w-full py-3 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2">
-                <i class="fa-solid fa-bag-shopping"></i> Checkout
+                <i class="fa-solid fa-bag-shopping"></i> Go to Cart
               </button>
             }
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Checkout success modal -->
-    @if (showSuccess()) {
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="glass rounded-2xl p-8 max-w-sm w-full text-center">
-          <div class="w-16 h-16 rounded-full gradient-primary flex items-center justify-center mx-auto mb-4">
-            <i class="fa-solid fa-check text-2xl text-black"></i>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-2">Order Placed!</h3>
-          <p class="text-sm text-muted mb-6">Your healthy meals are being prepared. You'll be notified when they're ready.</p>
-          <button (click)="showSuccess.set(false)"
-            class="px-8 py-3 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all">
-            Continue
-          </button>
-        </div>
-      </div>
-    }
   `
 })
 export class MealsComponent {
   private mealService = inject(MealService);
+  private router = inject(Router);
+  private toast = inject(ToastService);
 
   meals = this.mealService.allMeals;
   cart = this.mealService.cart;
@@ -182,10 +169,10 @@ export class MealsComponent {
   discountCode = '';
   discountMessage = signal('');
   discountSuccess = signal(false);
-  showSuccess = signal(false);
 
   addToCart(meal: Meal): void {
     this.mealService.addToCart(meal);
+    this.toast.success(`${meal.name} added to cart`);
   }
 
   removeFromCart(id: number): void {
@@ -203,10 +190,7 @@ export class MealsComponent {
     this.discountMessage.set(success ? `Code "${this.discountCode.toUpperCase()}" applied!` : 'Invalid discount code.');
   }
 
-  checkout(): void {
-    this.mealService.checkout();
-    this.showSuccess.set(true);
-    this.discountMessage.set('');
-    this.discountCode = '';
+  goToCart(): void {
+    this.router.navigate(['/cart']);
   }
 }
