@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MealService } from '../../core/services/meal.service';
 import { Meal } from '../../core/models/meal.model';
+import { PaymentService } from '../../core/services/payment.service';
 
 @Component({
   selector: 'app-cart',
@@ -140,6 +141,7 @@ import { Meal } from '../../core/models/meal.model';
 export class CartComponent {
   private mealService = inject(MealService);
   private router = inject(Router);
+  private paymentService = inject(PaymentService);
 
   cart = this.mealService.cart;
   cartCount = this.mealService.cartCount;
@@ -185,6 +187,15 @@ export class CartComponent {
   }
 
   checkout(): void {
+    this.paymentService.setContext({
+      type: 'order',
+      itemName: `ActFit Meals (${this.cartCount()} items)`,
+      price: this.total(),
+      isMonthly: false,
+      onSuccess: () => {
+        this.mealService.checkout();
+      }
+    });
     this.router.navigate(['/checkout']);
   }
 }

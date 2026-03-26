@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { SubscriptionService, Plan } from '../../core/services/subscription.service';
+import { PaymentService } from '../../core/services/payment.service';
 
 interface PlanCard extends Plan {
   features: string[];
@@ -64,6 +65,7 @@ interface PlanCard extends Plan {
 export class MembershipPlansComponent {
   private subscriptionService = inject(SubscriptionService);
   private router = inject(Router);
+  private paymentService = inject(PaymentService);
 
   plans: PlanCard[] = [
     {
@@ -104,6 +106,20 @@ export class MembershipPlansComponent {
 
   selectPlan(plan: PlanCard): void {
     this.subscriptionService.setPlan(plan);
+    this.paymentService.setContext({
+      type: 'plan',
+      itemName: plan.name,
+      price: plan.price,
+      isMonthly: true,
+      onSuccess: () => {
+        const s = this.subscriptionService.getSubscription();
+        this.subscriptionService.confirmSubscription({ 
+          plan: plan, 
+          coach: s.selectedCoach, 
+          startedAt: new Date().toISOString() 
+        });
+      }
+    });
     this.router.navigate(['/checkout']);
   }
 }

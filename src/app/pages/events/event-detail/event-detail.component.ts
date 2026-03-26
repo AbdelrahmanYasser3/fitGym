@@ -2,6 +2,8 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { EventService } from '../../../core/services/event.service';
 import { GymEvent } from '../../../core/models/event.model';
+import { PaymentService } from '../../../core/services/payment.service';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-event-detail',
@@ -98,7 +100,7 @@ import { GymEvent } from '../../../core/models/event.model';
                 <button (click)="register()" [disabled]="event()!.status === 'fully-booked'"
                   class="w-full py-3 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                   <i class="fa-solid fa-ticket"></i>
-                  {{ event()!.status === 'available' ? 'Register Now' : 'Fully Booked' }}
+                  {{ event()!.status === 'available' ? 'Reserve Spot' : 'Fully Booked' }}
                 </button>
               }
             </div>
@@ -121,6 +123,9 @@ import { GymEvent } from '../../../core/models/event.model';
 export class EventDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private eventService = inject(EventService);
+  private paymentService = inject(PaymentService);
+  private toastService = inject(ToastService);
+  private router = inject(Router);
 
   event = signal<GymEvent | undefined>(undefined);
   registered = signal(false);
@@ -133,11 +138,22 @@ export class EventDetailComponent implements OnInit {
   register(): void {
     const ev = this.event();
     if (ev) {
-      const success = this.eventService.registerForEvent(ev.id);
-      if (success) {
-        this.registered.set(true);
-        this.event.set(this.eventService.getEventById(ev.id));
+      if (!ev.price) {
+        this.toastService.error('Event price missing');
+        return;
       }
+      this.paymentService.setContext({
+        type: 'event',
+        itemName: ev.title,
+        price: ev.price,
+        isMonthly: false,
+        successRoute: '/event-success',
+        queryParams: { id: ev.id },
+        onSuccess: () => {
+          this.eventService.registerForEvent(ev.id);
+        }
+      });
+      this.router.navigate(['/checkout']);
     }
   }
 }

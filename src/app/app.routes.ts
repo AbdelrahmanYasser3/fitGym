@@ -18,6 +18,7 @@ export const routes: Routes = [
       { path: 'payment-failed', loadComponent: () => import('./pages/checkout/payment-failed.component').then(m => m.PaymentFailedComponent) },
       { path: 'events', loadComponent: () => import('./pages/events/events-list/events-list.component').then(m => m.EventsListComponent) },
       { path: 'events/:id', loadComponent: () => import('./pages/events/event-detail/event-detail.component').then(m => m.EventDetailComponent) },
+      { path: 'event-success', loadComponent: () => import('./pages/events/event-success/event-success.component').then(m => m.EventSuccessComponent) },
       { path: 'event-registration/:id', redirectTo: 'events/:id', pathMatch: 'full' },
       { path: 'coaches', loadComponent: () => import('./pages/coaches/coaches-list/coaches-list.component').then(m => m.CoachesListComponent) },
       { path: 'coaches/:id', loadComponent: () => import('./pages/coaches/coach-profile/coach-profile.component').then(m => m.CoachProfileComponent) },

@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { CoachService } from '../../../core/services/coach.service';
 import { SubscriptionService } from '../../../core/services/subscription.service';
 import { Coach } from '../../../core/models/coach.model';
+import { PaymentService } from '../../../core/services/payment.service';
 
 @Component({
   selector: 'app-coach-profile',
@@ -95,6 +96,7 @@ export class CoachProfileComponent implements OnInit {
   private coachService = inject(CoachService);
   private router = inject(Router);
   private subscriptionService = inject(SubscriptionService);
+  private paymentService = inject(PaymentService);
 
   coach = signal<Coach | undefined>(undefined);
 
@@ -107,6 +109,20 @@ export class CoachProfileComponent implements OnInit {
     const c = this.coach();
     if (!c) return;
     this.subscriptionService.setCoach(c);
+    this.paymentService.setContext({
+      type: 'coach',
+      itemName: c.name,
+      price: c.monthlyPrice,
+      isMonthly: true,
+      onSuccess: () => {
+        const s = this.subscriptionService.getSubscription();
+        this.subscriptionService.confirmSubscription({ 
+          plan: s.selectedPlan, 
+          coach: c, 
+          startedAt: new Date().toISOString() 
+        });
+      }
+    });
     this.router.navigate(['/checkout']);
   }
 }
