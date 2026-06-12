@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --color-primary: #39E076;
+  --color-primary-dark: #2bb85e;
+  --color-primary-light: #5AEEA0;
+  --color-dark: #000000;
+  --color-card: #1C1D20;
+  --color-card-hover: #252629;
+  --color-surface: #111214;
+  --color-border: #2a2b2e;
+  --color-muted: #8a8b8e;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111214;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2b2e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #39E076;
+}
+
+/* Glass effect utility */
+.glass {
+  background: rgba(28, 29, 32, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+  background: rgba(28, 29, 32, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradients */
+.gradient-primary {
+  background: linear-gradient(135deg, #39E076, #2bb85e);
+}
+
+.gradient-glow {
+  box-shadow: 0 0 30px rgba(57, 224, 118, 0.15);
+}
+
+/* Form input base */
+.input {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background-color: #111214;
+  border: 1px solid #2a2b2e;
+  color: #ffffff;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.input::placeholder {
+  color: #8a8b8e;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #39E076;
+  box-shadow: 0 0 0 3px rgba(57, 224, 118, 0.1);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Horizontal scroll no-scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Shopping Cart specific styles (redesign) */
+.cart-page-container {
+  padding: 40px;
+  background: #000;
+}
+
+.top-section {
+  display: flex;
+  align-items: center;
+}
+
+.continue-link {
+  color: #bfbfbf;
+  text-decoration: none;
+}
+
+.page-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.cart-card {
+  background: #16181d;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #222;
+}
+
+.product-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-name {
+  color: #fff;
+  font-weight: 600;
+  margin: 0;
+}
+
+.text-muted {
+  color: #9a9a9a;
+}
+
+.qty-area {
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all .12s ease;
+}
+
+.qty-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
+  transform: translateY(-2px);
+}
+
+.qty-number {
+  color: #fff;
+  padding: 0 12px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.price-area .price {
+  color: #fff;
+  font-weight: 700;
+}
+
+.trash-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.05rem;
+}
+
+.clear-cart-btn {
+  border: 1px solid #ff4d4f;
+  color: #ff4d4f;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: all .12s ease;
+}
+
+.clear-cart-btn:hover {
+  background: #ff4d4f;
+  color: #fff;
+}
+
+.summary-card {
+  background: #16181d;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #222;
+}
+
+.summary-title {
+  color: #fff;
+  margin: 0 0 12px 0;
+  font-weight: 700;
+}
+
+.discount-input {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.apply-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.apply-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.available-codes {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #222;
+}
+
+.code-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.summary-lines .text-muted {
+  color: #9a9a9a;
+}
+
+.place-order-btn {
+  background: #2ecc71;
+  color: #fff;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all .12s ease;
+}
+
+.place-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(46, 204, 113, 0.14);
+}
+
+/* Inputs default appearance for this page */
+.cart-page-container .form-control {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.cart-page-container .form-control::placeholder {
+  color: #777;
+}
+
+@media (max-width: 991.98px) {
+  .page-title {
+    font-size: 28px;
+  }
+
+  .cart-page-container {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .top-section {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .qty-area {
+    min-width: 90px;
+  }
+
+  .product-img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+}
+
+/* Universal Payment specific tweaks */
+.method-list .method-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.method-list .method-btn.active {
+  background: rgba(46, 204, 113, 0.12);
+  border-color: rgba(46, 204, 113, 0.5);
+  color: #2ecc71;
+}
+
+.method-btn i {
+  width: 18px;
+}
+
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #111214;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #222;
+}
+
+.icon-circle i {
+  color: #fff;
+}
+
+.summary-card .form-control {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.discount-input {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.apply-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.summary-card .divider {
+  border-color: #2a2b2f;
+}
+
+/* ensure buttons match design */
+.place-order-btn {
+  background: #2ecc71;
+  color: #fff;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.place-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(46, 204, 113, 0.14);
+}
+
+@media (max-width: 991.98px) {
+  .summary-card {
+    padding: 16px;
+  }
+}
