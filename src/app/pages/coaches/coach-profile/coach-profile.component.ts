@@ -70,10 +70,27 @@ import { PaymentService } from '../../../core/services/payment.service';
                 <button (click)="subscribeNow()" class="px-8 py-3 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2">
                   <i class="fa-solid fa-credit-card"></i> Subscribe Now
                 </button>
-                <button class="px-6 py-3 rounded-xl bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-all flex items-center gap-2">
+                <button (click)="openContact()" class="px-6 py-3 rounded-xl bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-all flex items-center gap-2">
                   <i class="fa-solid fa-message"></i> Contact
                 </button>
               </div>
+
+              @if (showContact()) {
+                <div class="fixed inset-0 z-50 flex items-center justify-center">
+                  <div class="absolute inset-0 bg-black/50" (click)="closeContact()"></div>
+                  <div class="relative bg-surface rounded-xl p-6 w-full max-w-sm z-10">
+                    <div class="flex justify-between items-center mb-4">
+                      <h4 class="text-lg font-semibold text-white">Contact Coach</h4>
+                      <button (click)="closeContact()" class="text-muted text-xl leading-none">&times;</button>
+                    </div>
+                    <p class="text-sm text-muted mb-2"><strong>Phone:</strong> {{ coach()!.phone || 'N/A' }}</p>
+                    <p class="text-sm text-muted mb-4"><strong>Email:</strong> {{ coach()!.email || 'N/A' }}</p>
+                    <div class="flex justify-end">
+                      <button (click)="closeContact()" class="px-4 py-2 rounded bg-primary text-black">Close</button>
+                    </div>
+                  </div>
+                </div>
+              }
             </div>
           </div>
         </div>
@@ -99,10 +116,20 @@ export class CoachProfileComponent implements OnInit {
   private paymentService = inject(PaymentService);
 
   coach = signal<Coach | undefined>(undefined);
+  showContact = signal(false);
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.coach.set(this.coachService.getCoachById(id));
+    const fetched = this.coachService.getCoachById(id);
+    if (fetched) {
+      this.coach.set({
+        ...fetched,
+        phone: fetched.phone || '+20 100 000 0000',
+        email: fetched.email || 'coach@example.com'
+      });
+    } else {
+      this.coach.set(undefined);
+    }
   }
 
   subscribeNow(): void {
@@ -116,13 +143,22 @@ export class CoachProfileComponent implements OnInit {
       isMonthly: true,
       onSuccess: () => {
         const s = this.subscriptionService.getSubscription();
-        this.subscriptionService.confirmSubscription({ 
-          plan: s.selectedPlan, 
-          coach: c, 
-          startedAt: new Date().toISOString() 
+        this.subscriptionService.confirmSubscription({
+          plan: s.selectedPlan,
+          coach: c,
+          startedAt: new Date().toISOString()
         });
       }
     });
     this.router.navigate(['/checkout']);
+  }
+
+  openContact(): void {
+    if (!this.coach()) return;
+    this.showContact.set(true);
+  }
+
+  closeContact(): void {
+    this.showContact.set(false);
   }
 }

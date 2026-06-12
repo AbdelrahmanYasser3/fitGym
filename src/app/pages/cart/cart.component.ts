@@ -9,17 +9,20 @@ import { PaymentService } from '../../core/services/payment.service';
   selector: 'app-cart',
   imports: [RouterLink, FormsModule],
   template: `
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <div class="mb-8">
-        <h1 class="text-2xl sm:text-3xl font-bold text-white mb-1 flex items-center gap-3">
-          <i class="fa-solid fa-cart-shopping text-primary"></i> Your Cart
-        </h1>
-        <p class="text-muted">{{ cartCount() }} items in your cart</p>
+    <div class="cart-page-container">
+      <div class="top-section d-flex align-items-center mb-3">
+        <a routerLink="/meals" class="continue-link d-flex align-items-center text-muted">
+          <i class="fa fa-arrow-left me-2"></i>
+          <span class="muted">Continue Shopping</span>
+        </a>
+        <h1 class="page-title ms-3">Shopping Cart</h1>
       </div>
 
+      <p class="text-muted mb-4">{{ cartCount() }} items in your cart</p>
+
       @if (cart().length === 0) {
-        <!-- Empty Cart -->
-        <div class="glass rounded-2xl p-12 text-center">
+        <!-- Empty Cart - keep original bindings -->
+        <div class="glass rounded-2xl p-12 text-center empty-cart">
           <div class="w-24 h-24 rounded-2xl bg-card border border-border flex items-center justify-center mx-auto mb-6">
             <i class="fa-solid fa-basket-shopping text-4xl text-muted"></i>
           </div>
@@ -31,105 +34,105 @@ import { PaymentService } from '../../core/services/payment.service';
           </a>
         </div>
       } @else {
-        <div class="grid lg:grid-cols-3 gap-8">
-          <!-- Cart Items -->
-          <div class="lg:col-span-2 space-y-3">
+        <div class="row gx-3">
+          <!-- Left: Cart Items (8 cols) -->
+          <div class="col-lg-8 mb-4">
             @for (item of cart(); track item.meal.id) {
-              <div class="glass rounded-2xl p-4 flex items-center gap-4 group">
-                <img [src]="item.meal.image" [alt]="item.meal.name" class="w-20 h-20 rounded-xl object-cover" />
-                <div class="flex-1 min-w-0">
-                  <h3 class="text-base font-semibold text-white truncate">{{ item.meal.name }}</h3>
-                  <p class="text-xs text-muted mb-2">{{ item.meal.category }}</p>
-                  <div class="flex items-center gap-3 text-xs text-muted">
-                    <span><i class="fa-solid fa-fire text-orange-400 mr-1"></i>{{ item.meal.calories }} cal</span>
-                    <span><i class="fa-solid fa-drumstick-bite text-red-400 mr-1"></i>{{ item.meal.protein }}g</span>
-                  </div>
+              <div class="cart-card d-flex align-items-center p-3 mb-3">
+                <img [src]="item.meal.image" [alt]="item.meal.name" class="product-img me-3" width="80" height="80" />
+
+                <div class="product-meta flex-grow-1">
+                  <h3 class="product-name mb-1">{{ item.meal.name }}</h3>
+                  <p class="text-muted small mb-0">{{ item.meal.category }}</p>
                 </div>
-                <div class="flex flex-col items-end gap-2">
-                  <p class="text-sm font-bold text-primary">\${{ (item.meal.price * item.quantity).toFixed(2) }}</p>
-                  <div class="flex items-center gap-1.5">
-                    <button (click)="updateQuantity(item.meal.id, item.quantity - 1)"
-                      class="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-colors">
-                      <i class="fa-solid fa-minus text-xs"></i>
-                    </button>
-                    <span class="text-sm font-medium text-white w-8 text-center">{{ item.quantity }}</span>
-                    <button (click)="updateQuantity(item.meal.id, item.quantity + 1)"
-                      class="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/30 transition-colors">
-                      <i class="fa-solid fa-plus text-xs"></i>
-                    </button>
-                  </div>
+
+                <div class="qty-area d-flex align-items-center mx-auto">
+                  <button (click)="updateQuantity(item.meal.id, item.quantity - 1)" class="btn qty-btn me-2">
+                    <i class="fa fa-minus"></i>
+                  </button>
+                  <div class="qty-number">{{ item.quantity }}</div>
+                  <button (click)="updateQuantity(item.meal.id, item.quantity + 1)" class="btn qty-btn ms-2">
+                    <i class="fa fa-plus"></i>
+                  </button>
                 </div>
-                <button (click)="removeFromCart(item.meal.id)"
-                  class="p-2 text-gray-500 hover:text-danger transition-colors">
-                  <i class="fa-solid fa-trash-can"></i>
+
+                <div class="price-area text-end me-3">
+                  <div class="price">\${{ (item.meal.price * item.quantity).toFixed(2) }}</div>
+                </div>
+
+                <button (click)="removeFromCart(item.meal.id)" class="btn trash-btn ms-2 text-danger">
+                  <i class="fa fa-trash"></i>
                 </button>
               </div>
             }
 
-            <button (click)="clearCart()"
-              class="w-full py-2.5 rounded-xl border border-border text-sm text-gray-400 hover:text-danger hover:border-danger/30 transition-all flex items-center justify-center gap-2">
-              <i class="fa-solid fa-trash"></i> Clear Cart
+            <button (click)="clearCart()" class="btn clear-cart-btn w-100 mt-2">
+              <i class="fa fa-trash me-2"></i> Clear Cart
             </button>
           </div>
 
-          <!-- Summary -->
-          <div class="lg:col-span-1">
-            <div class="glass rounded-2xl p-6 sticky top-24">
-              <h3 class="text-lg font-bold text-white mb-5">Order Summary</h3>
+          <!-- Right: Order Summary (4 cols) -->
+          <div class="col-lg-4">
+            <div class="summary-card p-3">
+              <h5 class="summary-title">Order Summary</h5>
 
-              <!-- Discount Code -->
-              <div class="mb-5">
-                <label class="block text-xs font-medium text-gray-400 mb-2">Discount Code</label>
-                <div class="flex gap-2">
-                  <input type="text" [(ngModel)]="discountCode" placeholder="Enter code"
-                    class="flex-1 px-4 py-2.5 rounded-xl bg-surface border border-border text-white text-sm placeholder-muted focus:outline-none focus:border-primary transition-all" />
-                  <button (click)="applyDiscount()"
-                    class="px-4 py-2.5 rounded-xl bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors">
-                    Apply
-                  </button>
+              <!-- Discount -->
+              <div class="mb-3">
+                <label class="form-label small text-muted">Discount Code</label>
+                <div class="d-flex">
+                  <input type="text" [(ngModel)]="discountCode" placeholder="Enter code" class="form-control discount-input me-2" />
+                  <button (click)="applyDiscount()" class="btn btn-sm apply-btn">Apply</button>
                 </div>
                 @if (discountMessage()) {
-                  <p class="text-xs mt-2" [class]="discountSuccess() ? 'text-primary' : 'text-danger'">
-                    {{ discountMessage() }}
-                  </p>
+                  <p class="mt-2 small" [class]="discountSuccess() ? 'text-primary' : 'text-danger'">{{ discountMessage() }}</p>
                 }
+              </div>
 
-                <!-- Available codes hint -->
-                <div class="mt-3 p-3 rounded-lg bg-surface">
-                  <p class="text-xs text-muted mb-2">Available codes:</p>
-                  <div class="space-y-1">
-                    @for (code of availableCodes; track code.code) {
-                      <div class="flex items-center justify-between">
-                        <button (click)="copyCode(code.code)" class="text-xs text-primary font-mono hover:underline flex items-center gap-1">
-                          <i class="fa-solid fa-copy text-[10px]"></i> {{ code.code }}
-                        </button>
-                        <span class="text-xs text-muted">{{ code.label }}</span>
-                      </div>
-                    }
-                  </div>
+              <!-- Available codes (keep) -->
+              <div class="mb-3 p-2 rounded available-codes">
+                <p class="small text-muted mb-2">Available codes:</p>
+                <div class="codes-list">
+                  @for (code of availableCodes; track code.code) {
+                    <div class="d-flex justify-content-between align-items-center small mb-1">
+                      <button (click)="copyCode(code.code)" class="code-btn text-primary">{{ code.code }}</button>
+                      <span class="text-muted small">{{ code.label }}</span>
+                    </div>
+                  }
                 </div>
               </div>
 
-              <div class="space-y-3 border-t border-border pt-4 mb-5">
-                <div class="flex justify-between text-sm">
-                  <span class="text-gray-400">Subtotal</span>
+              <!-- Customer & Payment fields (keep existing bindings if any exist elsewhere) -->
+              <form (ngSubmit)="checkout()" class="mb-3">
+                <input class="form-control mb-2" placeholder="Customer Name" />
+                <input class="form-control mb-2" placeholder="Street Address" />
+                <input class="form-control mb-2" placeholder="Contact Number" />
+
+                <div class="d-flex mb-2">
+                  <input class="form-control me-2" placeholder="Expiry Date" />
+                  <input class="form-control" placeholder="CVV" />
+                </div>
+              </form>
+
+              <div class="summary-lines mb-3">
+                <div class="d-flex justify-content-between small">
+                  <span class="text-muted">Subtotal</span>
                   <span class="text-white">\${{ subtotal().toFixed(2) }}</span>
                 </div>
                 @if (discountAmount() > 0) {
-                  <div class="flex justify-between text-sm">
-                    <span class="text-primary">Discount ({{ appliedDiscount() }}%)</span>
-                    <span class="text-primary">-\${{ discountAmount().toFixed(2) }}</span>
+                  <div class="d-flex justify-content-between small text-primary">
+                    <span>Discount ({{ appliedDiscount() }}%)</span>
+                    <span>-\${{ discountAmount().toFixed(2) }}</span>
                   </div>
                 }
-                <div class="flex justify-between text-lg font-bold pt-2 border-t border-border">
-                  <span class="text-white">Total</span>
+                <hr class="my-2" />
+                <div class="d-flex justify-content-between fw-bold fs-5">
+                  <span>Total</span>
                   <span class="text-primary">\${{ total().toFixed(2) }}</span>
                 </div>
               </div>
 
-              <button (click)="checkout()"
-                class="w-full py-3 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2">
-                <i class="fa-solid fa-bag-shopping"></i> Proceed to Checkout
+              <button (click)="checkout()" class="btn place-order-btn w-100">
+                <i class="fa fa-shopping-cart me-2"></i> Place Order
               </button>
             </div>
           </div>

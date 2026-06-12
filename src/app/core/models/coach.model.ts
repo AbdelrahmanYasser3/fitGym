@@ -10,4 +10,6 @@ export interface Coach {
   certifications: string[];
   availability: string;
   monthlyPrice: number;
+  phone?: string;
+  email?: string;
 }

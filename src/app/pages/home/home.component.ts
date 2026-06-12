@@ -46,17 +46,7 @@ import { EventService } from '../../core/services/event.service';
           </div>
 
           <!-- Stats cards -->
-          <div class="grid grid-cols-2 gap-4">
-            @for (stat of stats; track stat.label) {
-              <div class="glass rounded-2xl p-5 hover:border-primary/20 transition-all duration-300 group">
-                <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
-                  <i [class]="stat.icon + ' text-primary text-lg'"></i>
-                </div>
-                <p class="text-2xl font-bold text-white">{{ stat.value }}</p>
-                <p class="text-sm text-muted">{{ stat.label }}</p>
-              </div>
-            }
-          </div>
+          
         </div>
       </div>
     </section>

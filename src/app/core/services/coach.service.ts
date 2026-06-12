@@ -37,7 +37,7 @@ export class CoachService {
   ]);
 
   allCoaches = this.coaches.asReadonly();
-
+// id =7  6 === id ? true : false
   getCoachById(id: number): Coach | undefined {
     return this.coaches().find(c => c.id === id);
   }
