@@ -4,9 +4,9 @@ import { Router } from '@angular/router';
 import { SubscriptionService } from '../../core/services/subscription.service';
 
 @Component({
-  selector: 'app-payment-success',
-  imports: [CommonModule],
-  template: `
+    selector: 'app-payment-success',
+    imports: [CommonModule],
+    template: `
     <div class="min-h-screen flex items-center justify-center px-4 py-24 bg-black">
       <div class="w-full max-w-2xl text-center">
         <div class="bg-[#111] rounded-2xl p-10 shadow-lg text-center">
@@ -49,20 +49,20 @@ import { SubscriptionService } from '../../core/services/subscription.service';
   `
 })
 export class PaymentSuccessComponent {
-  private router = inject(Router);
-  private subscriptionService = inject(SubscriptionService);
+    private router = inject(Router);
+    private subscriptionService = inject(SubscriptionService);
 
-  sub = this.subscriptionService.getSubscription();
+    sub = this.subscriptionService.getSubscription();
 
-  goProfile() {
-    this.router.navigate(['/profile']);
-  }
+    goProfile() {
+        this.router.navigate(['/profile']);
+    }
 
-  goHome() {
-    this.router.navigate(['/home']);
-  }
+    goHome() {
+        this.router.navigate(['/home']);
+    }
 
-  orderMore() {
-    this.router.navigate(['/meals']);
-  }
+    orderMore() {
+        this.router.navigate(['/meals']);
+    }
 }
