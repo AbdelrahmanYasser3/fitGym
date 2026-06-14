@@ -67,25 +67,16 @@ const ShoppingCart = () => {
                 <input className="form-control mb-2" placeholder="Street Address" />
                 <input className="form-control mb-2" placeholder="Contact Number" />
 
-                <div className="d-flex mb-2">
-                  <input className="form-control me-2" placeholder="Expiry Date" />
-                  <input className="form-control" placeholder="CVV" />
-                </div>
-
                 <input className="form-control mb-2" placeholder="Subtotal: $12.00" readOnly />
                 <input className="form-control mb-2" placeholder="Discount: $0.00" readOnly />
               </div>
 
               <hr className="divider" />
 
-              <div className="d-flex justify-content-between align-items-center mb-3 total-row">
+              <div className="d-flex justify-content-between align-items-center mb-0 total-row">
                 <div className="total-label">Total</div>
                 <div className="total-price">$12.00</div>
               </div>
-
-              <button className="btn place-order-btn w-100">
-                <i className="fas fa-shopping-cart me-2"></i>Place Order
-              </button>
             </div>
           </div>
         </div>

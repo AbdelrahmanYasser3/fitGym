@@ -9,8 +9,12 @@ import { EventService } from '../../core/services/event.service';
   imports: [RouterLink],
   template: `
     <!-- Hero Section -->
-    <section class="relative overflow-hidden opacity-50" style="background-image: url('https://fitnessegyptonline.com/uploaded/categories-1619972086.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-      <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent"></div>
+    <section class="relative overflow-hidden">
+      <!-- Background Image with controlled opacity -->
+      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60" style="background-image: url('https://fitnessegyptonline.com/uploaded/categories-1619972086.jpg');"></div>
+      <!-- Gradient overlay for text readability -->
+      <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent"></div>
+
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative">
         <div class="grid lg:grid-cols-2 gap-8 items-center">
           <div>

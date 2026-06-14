@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { SubscriptionService } from '../../core/services/subscription.service';
+import { PaymentService } from '../../core/services/payment.service';
 
 @Component({
     selector: 'app-payment-success',
@@ -51,6 +52,7 @@ import { SubscriptionService } from '../../core/services/subscription.service';
 export class PaymentSuccessComponent {
     private router = inject(Router);
     private subscriptionService = inject(SubscriptionService);
+    private paymentService = inject(PaymentService);
 
     sub = this.subscriptionService.getSubscription();
 
@@ -63,6 +65,33 @@ export class PaymentSuccessComponent {
     }
 
     orderMore() {
-        this.router.navigate(['/meals']);
+        const context = this.paymentService.currentPaymentContext();
+        if (context) {
+            if (context.type === 'coach') {
+                this.router.navigate(['/coaches']);
+                return;
+            }
+            if (context.type === 'plan') {
+                this.router.navigate(['/membership-plans']);
+                return;
+            }
+            if (context.type === 'event') {
+                this.router.navigate(['/events']);
+                return;
+            }
+            if (context.type === 'order') {
+                this.router.navigate(['/meals']);
+                return;
+            }
+        }
+
+        // Fallback based on subscription state if context is not available
+        if (this.sub.selectedCoach) {
+            this.router.navigate(['/coaches']);
+        } else if (this.sub.selectedPlan) {
+            this.router.navigate(['/membership-plans']);
+        } else {
+            this.router.navigate(['/meals']);
+        }
     }
 }

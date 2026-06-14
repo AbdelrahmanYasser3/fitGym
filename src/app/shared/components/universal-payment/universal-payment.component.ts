@@ -10,113 +10,139 @@ import { ToastService } from '../../../core/services/toast.service';
     selector: 'app-universal-payment',
     imports: [CommonModule, ReactiveFormsModule, FormsModule],
     template: `
-            <div class="cart-page-container">
-                <div class="mb-4">
-                    <h2 class="page-title">{{ getTitle() }}</h2>
-                </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="mb-8">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">{{ getTitle() }}</h2>
+            </div>
 
-                <div class="row gx-3">
-                    <!-- Left: Payment Form (8 cols) -->
-                    <div class="col-lg-8 mb-4">
-                        <div class="summary-card p-3">
-                            <h5 class="summary-title mb-3">Payment Method</h5>
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Left: Payment Form (8 cols) -->
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    <div class="glass rounded-2xl p-6 sm:p-8 border border-gray-800">
+                        <h3 class="text-xl font-bold text-white mb-6">Payment Method</h3>
 
-                            <div class="mb-3 method-list d-flex flex-wrap gap-2">
-                                <button *ngFor="let m of availableMethods()" (click)="selectMethod(m.id)"
-                                    [class.active]="selectedMethod() === m.id" class="btn method-btn">
-                                    <i [class]="m.icon + ' me-2'"></i>{{ m.label }}
-                                </button>
-                            </div>
-
-                            <form [formGroup]="cardForm" *ngIf="selectedMethod() === 'card'" (ngSubmit)="processPayment()">
-                                <label class="small text-muted">Card Holder</label>
-                                <input formControlName="name" class="form-control mb-2" placeholder="Full name" />
-
-                                <label class="small text-muted">Card Number</label>
-                                <input formControlName="cardNumber" class="form-control mb-2" placeholder="1234 5678 9012 3456" />
-
-                                <div class="d-flex gap-2 mb-2">
-                                    <div class="flex-fill">
-                                        <label class="small text-muted">Expiry</label>
-                                        <input formControlName="expiry" class="form-control" placeholder="MM/YY" />
-                                    </div>
-                                    <div style="width:120px;">
-                                        <label class="small text-muted">CVV</label>
-                                        <input formControlName="cvv" class="form-control" placeholder="CVV" />
-                                    </div>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="small text-muted">Discount Code</label>
-                                    <div class="d-flex">
-                                        <input [(ngModel)]="discountInput" name="discountInput" class="form-control discount-input me-2" placeholder="Enter code" />
-                                        <button type="button" (click)="applyDiscountCode()" class="btn apply-btn">Apply</button>
-                                    </div>
-                                </div>
-
-                                <button type="submit" [disabled]="processing() || !isFormValid()" class="btn place-order-btn w-100">
-                                    <i class="fa fa-shopping-cart me-2"></i>
-                                    <span *ngIf="!processing()">Secure Pay</span>
-                                    <span *ngIf="processing()">Processing...</span>
-                                </button>
-                            </form>
-
-                            <form [formGroup]="walletForm" *ngIf="selectedMethod() === 'wallet'" (ngSubmit)="processPayment()">
-                                <label class="small text-muted">Provider</label>
-                                <select formControlName="provider" class="form-control mb-2">
-                                    <option value="vodafone">Vodafone</option>
-                                    <option value="orange">Orange</option>
-                                </select>
-                                <label class="small text-muted">Phone</label>
-                                <input formControlName="phone" class="form-control mb-3" placeholder="07xxxxxxxx" />
-                                <button type="button" (click)="processPayment()" class="btn place-order-btn w-100">Pay with Wallet</button>
-                            </form>
-
-                            <div *ngIf="selectedMethod() === 'paypal' || selectedMethod() === 'bank'" class="mt-3">
-                                <p class="small text-muted">You will be redirected to the selected provider to complete payment.</p>
-                                <button (click)="processPayment()" class="btn place-order-btn w-100">Proceed</button>
-                            </div>
+                        <!-- Method selection buttons -->
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <button *ngFor="let m of availableMethods()" (click)="selectMethod(m.id)"
+                                [class]="selectedMethod() === m.id 
+                                    ? 'flex items-center gap-2 px-5 py-3 rounded-xl border border-primary text-primary bg-primary/10 font-semibold text-sm transition-all' 
+                                    : 'flex items-center gap-2 px-5 py-3 rounded-xl border border-gray-800 text-gray-400 bg-transparent font-semibold text-sm hover:text-white hover:border-gray-600 transition-all'"
+                            >
+                                <i [class]="m.icon"></i>
+                                {{ m.label }}
+                            </button>
                         </div>
-                    </div>
 
-                    <!-- Right: Order Summary (4 cols) -->
-                    <div class="col-lg-4">
-                        <div class="summary-card p-3">
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="icon-circle me-3">
-                                    <i [class]="getSummaryIcon()"></i>
+                        <!-- Card Form -->
+                        <form [formGroup]="cardForm" *ngIf="selectedMethod() === 'card'" (ngSubmit)="processPayment()" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Card Holder</label>
+                                <input formControlName="name" class="w-full bg-[#1c1d20]/50 border border-gray-800 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="Full name" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Card Number</label>
+                                <input formControlName="cardNumber" class="w-full bg-[#1c1d20]/50 border border-gray-800 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="1234 5678 9012 3456" />
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Expiry Date</label>
+                                    <input formControlName="expiry" class="w-full bg-[#1c1d20]/50 border border-gray-800 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="MM/YY" />
                                 </div>
                                 <div>
-                                    <div class="summary-title">Order Summary</div>
-                                    <div class="text-muted small">{{ context()?.type | titlecase }}</div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">CVV</label>
+                                    <input formControlName="cvv" class="w-full bg-[#1c1d20]/50 border border-gray-800 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="CVV" />
                                 </div>
                             </div>
 
-                            <div class="mb-3">
-                                <div class="fw-semibold">{{ context()?.itemName }}</div>
-                                <div class="text-muted small">{{ context()?.isMonthly ? 'Recurring / Monthly' : 'One-time' }}</div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Discount Code</label>
+                                <div class="flex gap-2">
+                                    <input [(ngModel)]="discountInput" name="discountInput" class="flex-1 bg-[#1c1d20]/50 border border-gray-800 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="Enter code" />
+                                    <button type="button" (click)="applyDiscountCode()" class="px-5 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-semibold text-sm transition-colors">Apply</button>
+                                </div>
                             </div>
 
-                            <div class="d-flex justify-content-between mb-2 text-muted small">
-                                <span>Price</span>
-                                <span>\${{ context()?.price | number:'1.2-2' }}</span>
+                            <button type="submit" [disabled]="processing() || !isFormValid()" class="w-full py-4 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-credit-card"></i>
+                                @if (!processing()) {
+                                    Secure Pay
+                                } @else {
+                                    Processing...
+                                }
+                            </button>
+                        </form>
+
+                        <!-- Wallet Form -->
+                        <form [formGroup]="walletForm" *ngIf="selectedMethod() === 'wallet'" (ngSubmit)="processPayment()" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Provider</label>
+                                <select formControlName="provider" class="w-full bg-[#1c1d20]/50 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors text-sm">
+                                    <option value="vodafone">Vodafone Cash</option>
+                                    <option value="orange">Orange Cash</option>
+                                </select>
                             </div>
-
-                            <hr class="divider" />
-
-                            <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
-                                <span>Total</span>
-                                <span class="text-primary">\${{ context()?.price | number:'1.2-2' }}</span>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Phone Number</label>
+                                <input formControlName="phone" class="w-full bg-[#1c1d20]/50 border border-gray-800 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="07xxxxxxxx" />
                             </div>
+                            <button type="submit" [disabled]="processing() || walletForm.invalid" class="w-full py-4 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                                @if (!processing()) {
+                                    Pay with Wallet
+                                } @else {
+                                    Processing...
+                                }
+                            </button>
+                        </form>
 
-                            <button (click)="processPayment()" class="btn place-order-btn w-100">
-                                <i class="fa fa-shopping-cart me-2"></i> Place Order
+                        <!-- PayPal / Bank details -->
+                        <div *ngIf="selectedMethod() === 'paypal' || selectedMethod() === 'bank'" class="mt-4 text-center">
+                            <p class="text-sm text-gray-400 mb-4">You will be redirected to the selected provider to complete payment.</p>
+                            <button (click)="processPayment()" class="w-full py-4 rounded-xl gradient-primary text-black font-semibold hover:opacity-90 transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-external-link"></i> Proceed to Pay
                             </button>
                         </div>
                     </div>
                 </div>
+
+                <!-- Right: Order Summary (4 cols) -->
+                <div class="lg:col-span-4">
+                    <div class="glass rounded-2xl p-6 sm:p-8 border border-gray-800">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                                <i [class]="getSummaryIcon() + ' text-primary text-xl'"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white leading-tight">Order Summary</h3>
+                                <p class="text-xs text-gray-400 mt-0.5">{{ context()?.type | titlecase }}</p>
+                            </div>
+                        </div>
+
+                        <div class="glass rounded-xl p-4 mb-6 border border-gray-800/50">
+                            <h4 class="font-semibold text-white mb-1">{{ context()?.itemName }}</h4>
+                            <p class="text-xs text-gray-400">{{ context()?.isMonthly ? 'Recurring / Monthly' : 'One-time' }}</p>
+                        </div>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Price</span>
+                                <span class="font-medium text-white">\${{ context()?.price | number:'1.2-2' }}</span>
+                            </div>
+                        </div>
+
+                        <hr class="border-gray-800 mb-4" />
+
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold text-white">Total</span>
+                            <span class="text-xl font-bold text-primary">\${{ context()?.price | number:'1.2-2' }}</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-        `
+        </div>
+    `
 })
 export class UniversalPaymentComponent implements OnInit {
     paymentService = inject(PaymentService);
